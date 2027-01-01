@@ -14,7 +14,7 @@ def check(target, mode):
     master, slave = pty.openpty()
     termios.tcsetwinsize(slave, (24, 88))
     original = termios.tcgetattr(slave)
-    demo = mode == "demo"
+    demo = mode in ("demo", "interrupt")
     command = (
         [target / "cellforge-cli", "demo", "--rgb", "--fps", "30"]
         if demo else [target / "examples/restore", mode]
@@ -36,7 +36,10 @@ def check(target, mode):
             stream.extend(os.read(master, 65536))
 
     try:
-        if demo:
+        if mode == "interrupt":
+            expect(b"Forge beyond")
+            os.write(master, b"\x03")
+        elif demo:
             expect(b"Forge beyond")
             for key, pattern in [
                 (b"2", b"Open dialog"),
@@ -52,7 +55,7 @@ def check(target, mode):
                 (b"\x1b[<0;85;3M", b"Switch page"),
             ]:
                 expect(pattern, key)
-            for size in [(1, 1), (24, 88)]:
+            for size in [(1, 1), (11, 40), (12, 40), (13, 41), (17, 55), (18, 56), (24, 80), (40, 120), (50, 160), (24, 88)]:
                 termios.tcsetwinsize(slave, size)
                 proc.send_signal(signal.SIGWINCH)
                 expect(b"\x1b[2J")
@@ -73,5 +76,5 @@ def check(target, mode):
 
 
 if __name__ == "__main__":
-    for scenario in ["error", "panic", "demo"]:
+    for scenario in ["error", "panic", "interrupt", "demo"]:
         check(pathlib.Path(sys.argv[1]), scenario)

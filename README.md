@@ -25,14 +25,14 @@ Use Rust 1.101 or newer, edition 2024, and a native linker.
 
 ### Try the released demo
 
-CellForge 0.1.1 is published on [crates.io](https://crates.io/crates/cellforge-cli). No repository checkout is required:
+For the latest [registry build](https://crates.io/crates/cellforge-cli), run
 
 ```sh
-cargo install --locked --version 0.1.1 cellforge-cli
+cargo install --locked cellforge-cli
 cellforge-cli demo
 ```
 
-Use a terminal of at least 56 × 18 cells for this release. Press Q to quit outside the editor.
+Use 40 × 12 or larger with 0.1.2. Older builds require 56 × 18. Press Q to quit outside the editor.
 
 ### Explore the development checkout
 
@@ -55,7 +55,7 @@ cargo run --locked -p cellforge-cli --example count
 cargo run --locked -p cellforge-cli --example ruler
 ```
 
-The [counter](crates/cellforge-cli/examples/counter.rs) redraws on Enter and exits on q. The headless [count](crates/cellforge-cli/examples/count.rs) example shows how a custom backend measures changed runs and submitted columns. The [Unicode ruler](crates/cellforge-cli/examples/ruler.rs) compares CellForge's reported widths with terminal alignment. The linked examples are from `main` and may include changes after the 0.1.1 release. To use the released core, run `cargo add cellforge-core@0.1.1`. To use the development core from a sibling Cargo project, add this entry under its dependencies.
+The [counter](crates/cellforge-cli/examples/counter.rs) redraws on Enter and exits on q. The headless [count](crates/cellforge-cli/examples/count.rs) example shows how a custom backend measures changed runs and submitted columns. The [Unicode ruler](crates/cellforge-cli/examples/ruler.rs) compares CellForge's reported widths with terminal alignment. To use the released core, run `cargo add cellforge-core@0.1`. To use the development core from a sibling Cargo project, add this entry under its dependencies.
 
 ```toml
 cellforge-core = { path = "../cellforge-tui/crates/cellforge-core" }
@@ -86,7 +86,7 @@ cargo run --release -p cellforge-cli -- demo --rgb --fps 60
 cargo run -p cellforge-cli -- demo --ascii --reduced-motion --theme crates/cellforge-cli/themes/Custom.toml
 ```
 
-The development demo fits in 40 × 12 cells. Below 56 columns or 18 rows, the header shows the current page above six numbered tabs. Press 1–6 or click a tab. Tab and Shift+Tab move focus in Widgets. Enter activates a control. Esc leaves the editor or closes a dialog. Q quits outside the editor. Ctrl+C exits anywhere.
+The 0.1.2 demo fits in 40 × 12 cells. Below 56 columns or 18 rows, the header shows the current page above six numbered tabs. Press 1–6 or click a tab. Tab and Shift+Tab move focus in Widgets. Enter activates a control. Esc leaves the editor or closes a dialog. Q quits outside the editor. Ctrl+C exits anywhere.
 
 | Page | What to try |
 | --- | --- |
