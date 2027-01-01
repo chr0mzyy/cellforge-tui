@@ -17,11 +17,18 @@ CellForge is a modular Rust framework for terminal interfaces with a cell-based 
 
 ## Built with CellForge
 
-[CellForge Monitor](examples/system-monitor) is a read-only system dashboard with process filtering, network history and layouts down to 40 × 12. Try it with simulated data from the repository root.
+[CellForge Monitor](examples/system-monitor) turns system samples into a read-only dashboard. Filter processes, inspect a PID or switch network interfaces. The layout fits terminals down to 40 × 12.
+
+![Filter simulated processes and inspect rust-analyzer in CellForge Monitor](examples/system-monitor/tasks.gif)
+
+From a checkout, install the standalone monitor and try the same demo. Omit `--demo` for live data.
 
 ```sh
-cargo run --release --locked --manifest-path examples/system-monitor/Cargo.toml -- --demo
+cargo install --locked --path examples/system-monitor
+cellforge-monitor --demo
 ```
+
+**Build your own terminal app.** Start with the [counter](crates/cellforge-cli/examples/counter.rs), replace its number with a build status or queue length, then use the [Monitor event loop](examples/system-monitor/src/input.rs) to refresh on a timer. We welcome small, runnable [example contributions](CONTRIBUTING.md) that show what you built.
 
 ## When to use CellForge
 
