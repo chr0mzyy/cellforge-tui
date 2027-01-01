@@ -18,7 +18,6 @@ These are proposals, not assigned issues. Search [open issues](https://github.co
 | Problem | Expected result | Acceptance criteria | Suggested files | Difficulty |
 |---|---|---|---|---|
 | No application demonstrates moving layers | Add a draggable panel example | Keyboard movement works too and uncovers content without trails | crates/cellforge-cli/examples/layers.rs, crates/cellforge-cli/Cargo.toml | Medium |
-| Animation timing is embedded in Showcase | Add a stopwatch example | Pause stops ticks and resume excludes paused time | crates/cellforge-cli/examples/stopwatch.rs, crates/cellforge-cli/Cargo.toml | Easy |
 | Developers lack a real data example | Plot local numeric samples | Handle empty input, equal values and malformed rows with fixtures | crates/cellforge-cli/examples/series.rs, crates/cellforge-cli/Cargo.toml | Medium |
 
 ## Accessibility and Unicode

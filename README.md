@@ -51,11 +51,16 @@ cargo install --locked --path crates/cellforge-cli
 cellforge-cli demo
 cargo run --locked -p cellforge-cli --example summary
 cargo run --locked -p cellforge-cli --example counter
+cargo run --locked -p cellforge-cli --example stopwatch
 cargo run --locked -p cellforge-cli --example count
 cargo run --locked -p cellforge-cli --example ruler
 ```
 
-The [counter](crates/cellforge-cli/examples/counter.rs) redraws on Enter and exits on q. The headless [count](crates/cellforge-cli/examples/count.rs) example shows how a custom backend measures changed runs and submitted columns. The [Unicode ruler](crates/cellforge-cli/examples/ruler.rs) compares CellForge's reported widths with terminal alignment. To use the released core, run `cargo add cellforge-core@0.1`. To use the development core from a sibling Cargo project, add this entry under its dependencies.
+The [counter](crates/cellforge-cli/examples/counter.rs) redraws on Enter and exits on q.
+
+The [stopwatch](crates/cellforge-cli/examples/stopwatch.rs) measures elapsed time using a monotonic clock. Space pauses or resumes, r resets, and q quits. Pausing stops ticks and excludes idle time.
+
+The headless [count](crates/cellforge-cli/examples/count.rs) example shows how a custom backend measures changed runs and submitted columns. The [Unicode ruler](crates/cellforge-cli/examples/ruler.rs) compares CellForge's reported widths with terminal alignment. To use the released core, run `cargo add cellforge-core@0.1`. To use the development core from a sibling Cargo project, add this entry under its dependencies.
 
 ```toml
 cellforge-core = { path = "../cellforge-tui/crates/cellforge-core" }

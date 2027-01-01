@@ -47,3 +47,8 @@ test = true
 name = "ruler"
 path = "examples/ruler.rs"
 test = true
+
+[[example]]
+name = "stopwatch"
+path = "examples/stopwatch.rs"
+test = true
