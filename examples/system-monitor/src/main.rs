@@ -107,6 +107,7 @@ impl Monitor {
                     || tasks[i].id.0.to_string().contains(&q)
             })
             .collect();
+        let exact_pid = q.parse::<u32>().ok();
         self.rows.sort_unstable_by(|&i, &j| {
             let (a, b) = (&tasks[i], &tasks[j]);
             let ord = match self.sort {
@@ -116,7 +117,10 @@ impl Monitor {
                 _ => a.id.cmp(&b.id),
             }
             .then(a.id.cmp(&b.id));
-            if self.reverse { ord.reverse() } else { ord }
+            let order = if self.reverse { ord.reverse() } else { ord };
+            (Some(b.id.0) == exact_pid)
+                .cmp(&(Some(a.id.0) == exact_pid))
+                .then(order)
         });
         self.offset[2] = self.offset[2].min(self.rows.len().saturating_sub(1));
     }

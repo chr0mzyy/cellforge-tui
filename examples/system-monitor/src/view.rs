@@ -133,15 +133,20 @@ impl Render for Monitor {
         } else if self.details.is_some() {
             " Esc Back to processes".into()
         } else {
+            let pause = if self.paused {
+                "Space Resume"
+            } else {
+                "Space Pause"
+            };
             let keys = match self.panel {
                 0 => "j/k Cores",
                 2 => "/ Find  s Sort  Enter Info",
                 3 => "j/k Disks",
                 4 => "j/k Interface",
-                _ => "Space Toggle",
+                _ => "1-6 Panels",
             };
             if w >= 80 {
-                format!(" {keys}    Tab Cycle   t Theme   Space Pause   ? Help   q Quit")
+                format!(" {keys}    Tab Cycle   t Theme   {pause}   ? Help   q Quit")
             } else {
                 format!(" {keys}  ?  q")
             }

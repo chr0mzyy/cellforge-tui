@@ -104,6 +104,9 @@ impl App for Monitor {
                         let names: Vec<_> = self.data.nets.keys().collect();
                         if let Some(i) = names.iter().position(|k| **k == self.interface) {
                             let n = names.len();
+                            if n < 2 {
+                                return Update::Idle;
+                            }
                             self.interface = names[(i + if down { 1 } else { n - 1 }) % n].clone();
                             self.history.traffic = Default::default();
                             self.history.rate = None;

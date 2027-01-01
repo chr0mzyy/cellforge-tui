@@ -191,3 +191,92 @@ fn selection_tracks_identity_when_load_changes() {
         assert_eq!(m.data.tasks[m.rows[m.offset[2]]].id, id)
     }
 }
+
+#[test]
+fn exact_pid_wins_over_substring_matches() {
+    let mut m = demo();
+    m.data.tasks[0].id.0 = 91234;
+    m.data.tasks[1].id.0 = 123;
+    m.data.tasks[0].cpu = 99.;
+    m.data.tasks[1].cpu = 0.;
+    for c in "/123".chars() {
+        key(&mut m, Char(c));
+    }
+    key(&mut m, Enter);
+    key(&mut m, Enter);
+    assert_eq!(m.details, Some(m.data.tasks[1].id));
+}
+
+#[test]
+fn switching_a_single_interface_preserves_its_history() {
+    let mut m = demo();
+    m.data.nets.retain(|name, _| name == &m.interface);
+    key(&mut m, Char('5'));
+    let rate = m.history.rate.unwrap();
+    key(&mut m, Down);
+    assert_eq!(m.history.rate, Some(rate));
+    assert!(!m.history.traffic[0].is_empty());
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn live_samples_match_linux_and_follow_a_child_process() {
+    use std::{
+        fs,
+        net::UdpSocket,
+        process::{Command, Stdio},
+        thread,
+    };
+    let mut m = Monitor::new(Config::default()).unwrap();
+    let mut child = Command::new("cat").stdin(Stdio::piped()).spawn().unwrap();
+    let pid = child.id();
+    // Send a single datagram to ourselves to verify live byte deltas.
+    let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
+    socket
+        .set_read_timeout(Some(Duration::from_secs(2)))
+        .unwrap();
+    m.interface = "lo".into();
+    socket
+        .send_to(&[0; 1024], socket.local_addr().unwrap())
+        .unwrap();
+    assert_eq!(socket.recv_from(&mut [0; 1024]).unwrap().0, 1024);
+    thread::sleep(Duration::from_secs(1));
+    m.refresh(1.);
+    let observed = m
+        .data
+        .tasks
+        .iter()
+        .any(|t| t.id.0 == pid && t.name == "cat");
+    assert!(observed);
+    assert!(
+        m.data
+            .cpu
+            .is_some_and(|v| v.is_finite() && (0.0..=100.0).contains(&v))
+    );
+    assert!(!m.data.cores.is_empty());
+    let info = fs::read_to_string("/proc/meminfo").unwrap();
+    let kib = info
+        .lines()
+        .find(|line| line.starts_with("MemTotal:"))
+        .unwrap()
+        .split_whitespace()
+        .nth(1)
+        .unwrap()
+        .parse::<u64>()
+        .unwrap();
+    assert_eq!(m.data.total, kib * 1024);
+    assert!(m.data.used <= m.data.total && m.data.free <= m.data.total);
+    assert!(m.history.rate.unwrap().iter().all(|&n| n >= 1024));
+    assert!(m.data.disks.iter().all(|(_, total, free)| free <= total));
+    for c in format!("/{pid}").chars() {
+        key(&mut m, Char(c));
+    }
+    key(&mut m, Enter);
+    key(&mut m, Enter);
+    assert_eq!(m.details.unwrap().0, pid);
+    assert!(screen(&m, Size(40, 12)).contains("cat"));
+    // wait closes the input pipe, letting cat exit normally.
+    assert!(child.wait().unwrap().success());
+    m.refresh(1.);
+    assert!(screen(&m, Size(40, 12)).contains("Process exited"));
+}
