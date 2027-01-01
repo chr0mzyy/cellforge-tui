@@ -30,3 +30,15 @@ jobs:
           cargo build -p cellforge-cli
           cargo build -p cellforge-terminal --example restore
           python3 tests/session.py target/debug
+      - name: Check standalone monitor
+        working-directory: examples/system-monitor
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets --all-features -- -D warnings
+          cargo test --locked
+          cargo test --locked --all-features
+      - if: runner.os == 'Linux'
+        working-directory: examples/system-monitor
+        run: |
+          cargo build --locked --release --all-features
+          python3 session.py target/release/cellforge-monitor
