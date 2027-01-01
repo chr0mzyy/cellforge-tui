@@ -3,15 +3,15 @@ resolver = "3"
 members = ["crates/*"]
 
 [workspace.package]
-version = "0.1.1"
+version = "0.1.2"
 license = "MIT"
 repository = "https://github.com/chr0mzyy/cellforge-tui"
 edition = "2024"
 rust-version = "1.101"
 
 [workspace.dependencies]
-cellforge-core = { path = "crates/cellforge-core", version = "0.1.1" }
-cellforge-terminal = { path = "crates/cellforge-terminal", version = "0.1.1" }
-cellforge-ui = { path = "crates/cellforge-ui", version = "0.1.1" }
-cellforge-fx = { path = "crates/cellforge-fx", version = "0.1.1" }
-cellforge-themes = { path = "crates/cellforge-themes", version = "0.1.1" }
+cellforge-core = { path = "crates/cellforge-core", version = "0.1.2" }
+cellforge-terminal = { path = "crates/cellforge-terminal", version = "0.1.2" }
+cellforge-ui = { path = "crates/cellforge-ui", version = "0.1.2" }
+cellforge-fx = { path = "crates/cellforge-fx", version = "0.1.2" }
+cellforge-themes = { path = "crates/cellforge-themes", version = "0.1.2" }

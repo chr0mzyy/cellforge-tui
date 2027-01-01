@@ -249,6 +249,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
             return Ok(());
         }
+        Some("--version" | "-V") => {
+            println!("cellforge-cli {}", env!("CARGO_PKG_VERSION"));
+            return Ok(());
+        }
         Some("--help" | "-h") => {
             println!("{USAGE}");
             return Ok(());
@@ -334,12 +338,15 @@ mod tests {
             ..Default::default()
         };
         for (page, title) in NAV.iter().enumerate() {
-            d.goto(page);
+            key(&mut d, K::Char(char::from(b'1' + page as u8)));
             for size in [
                 Size(1, 1),
                 Size(39, 12),
                 Size(40, 11),
                 Size(40, 12),
+                Size(41, 13),
+                Size(80, 24),
+                Size(160, 50),
                 Size(40, 24),
                 Size(80, 12),
                 Size(55, 17),

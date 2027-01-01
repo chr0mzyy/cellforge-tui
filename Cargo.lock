@@ -77,7 +77,7 @@ dependencies = [
 
 [[package]]
 name = "cellforge-cli"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "cellforge-core",
  "cellforge-fx",
@@ -89,7 +89,7 @@ dependencies = [
 
 [[package]]
 name = "cellforge-core"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "compact_str 0.10.0",
  "unicode-segmentation",
@@ -98,14 +98,14 @@ dependencies = [
 
 [[package]]
 name = "cellforge-fx"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "cellforge-core",
 ]
 
 [[package]]
 name = "cellforge-ratatui"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "cellforge-core",
  "ratatui",
@@ -113,7 +113,7 @@ dependencies = [
 
 [[package]]
 name = "cellforge-terminal"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "cellforge-core",
  "crossterm",
@@ -121,7 +121,7 @@ dependencies = [
 
 [[package]]
 name = "cellforge-themes"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "cellforge-core",
  "serde",
@@ -130,7 +130,7 @@ dependencies = [
 
 [[package]]
 name = "cellforge-ui"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "cellforge-core",
 ]

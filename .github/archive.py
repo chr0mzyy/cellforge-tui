@@ -59,6 +59,8 @@ with tempfile.TemporaryDirectory() as temp:
         if file.read_bytes() != (extracted / file.name).read_bytes():
             raise SystemExit(f"Archive mismatch for {file.name}")
     cli = extracted / binary
+    if output(cli, "--version").strip() != f"cellforge-cli {version}":
+        raise SystemExit("Packaged version mismatch")
     if "demo" not in output(cli, "--help") or "300x100" not in output(cli, "profile"):
         raise SystemExit("CLI smoke test failed")
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
