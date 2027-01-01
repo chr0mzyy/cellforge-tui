@@ -1,0 +1,21 @@
+[workspace]
+
+[package]
+name = "cellforge-monitor"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[features]
+gpu = ["dep:nvml-wrapper"]
+
+[dependencies]
+cellforge-core = { path = "../../crates/cellforge-core" }
+cellforge-ui = { path = "../../crates/cellforge-ui" }
+cellforge-terminal = { path = "../../crates/cellforge-terminal" }
+cellforge-themes = { path = "../../crates/cellforge-themes" }
+cellforge-fx = { path = "../../crates/cellforge-fx" }
+sysinfo = { version = "0.40.5", default-features = false, features = ["disk", "network", "system"] }
+nvml-wrapper = {version="0.13", optional=true}
+unicode-segmentation = "1"

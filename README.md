@@ -15,6 +15,21 @@ CellForge is a modular Rust framework for terminal interfaces with a cell-based 
 - Choose one of five built-in palettes or load a TOML file.
 - Test rendering without a terminal using a recording backend.
 
+## Built with CellForge
+
+[CellForge Monitor](examples/system-monitor) turns system samples into a read-only dashboard. Filter processes, inspect a PID or switch network interfaces. The layout fits terminals down to 40 × 12.
+
+![Filter simulated processes and inspect rust-analyzer in CellForge Monitor](examples/system-monitor/tasks.gif)
+
+From a checkout, install the standalone monitor and try the same demo. Omit `--demo` for live data.
+
+```sh
+cargo install --locked --path examples/system-monitor
+cellforge-monitor --demo
+```
+
+**Build your own terminal app.** Start with the [counter](crates/cellforge-cli/examples/counter.rs), replace its number with a build status or queue length, then use the [Monitor event loop](examples/system-monitor/src/input.rs) to refresh on a timer. We welcome small, runnable [example contributions](CONTRIBUTING.md) that show what you built.
+
 ## When to use CellForge
 
 Use the core alone for headless rendering, or add widgets and an event loop independently. If your application already uses Ratatui, the [bridge example](crates/cellforge-ratatui/examples/bridge.rs) draws into a CellForge buffer and adds a Ratatui paragraph after export. Conversion allocates a new buffer. Choose a single owner for terminal I/O.
